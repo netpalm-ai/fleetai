@@ -578,7 +578,6 @@ textarea:focus-visible {
 }
 
 .home-how,
-.home-connect,
 .home-close {
   max-width: 1080px;
   margin: 0 auto;
@@ -586,7 +585,6 @@ textarea:focus-visible {
 }
 
 .home-how h2,
-.home-connect h2,
 .home-close h2 {
   font-size: clamp(26px, 3.4vw, 36px);
   letter-spacing: -0.03em;
@@ -630,41 +628,6 @@ textarea:focus-visible {
   font-weight: 600;
   letter-spacing: 0.12em;
   color: var(--accent);
-}
-
-.home-connect {
-  padding-bottom: 24px;
-}
-
-.home-connect-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  margin-top: 28px;
-  max-width: 520px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-}
-
-.home-connect-row .github-mark {
-  width: 28px;
-  height: 28px;
-  flex-shrink: 0;
-  margin-top: 2px;
-  color: var(--text);
-}
-
-.home-connect-row strong {
-  display: block;
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.home-connect-row p {
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.55;
 }
 
 .home-close {
@@ -743,7 +706,6 @@ textarea:focus-visible {
   }
 
   .home-how,
-  .home-connect,
   .home-close {
     padding-left: 20px;
     padding-right: 20px;

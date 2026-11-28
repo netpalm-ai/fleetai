@@ -16,14 +16,14 @@ export function ForgotPasswordPage() {
     const email = String(new FormData(form).get("email") ?? "").trim();
     setEmailError(null);
     if (!email) {
-      setEmailError("Enter your email.");
+      setEmailError("Please enter your email.");
       if (emailField instanceof HTMLElement) {
         emailField.focus();
       }
       return;
     }
     if (!isEmail(email)) {
-      setEmailError("Enter a valid email address.");
+      setEmailError("Please enter a valid email address.");
       if (emailField instanceof HTMLElement) {
         emailField.focus();
       }
@@ -41,7 +41,11 @@ export function ForgotPasswordPage() {
       });
       setSent(true);
     } catch (err) {
-      setEmailError(err instanceof ApiError && err.status === 429 ? TOO_MANY_ATTEMPTS : "Could not send the reset link. Try again.");
+      setEmailError(
+        err instanceof ApiError && err.status === 429
+          ? TOO_MANY_ATTEMPTS
+          : "We couldn't send the reset email just now. Please try again in a moment.",
+      );
       if (emailField instanceof HTMLElement) {
         emailField.focus();
       }
@@ -56,7 +60,10 @@ export function ForgotPasswordPage() {
       <form className="auth-card" onSubmit={(event) => void onSubmit(event)} noValidate>
         <h1>Reset password</h1>
         {sent ? (
-          <p>If that email has an account, we sent a link to reset the password.</p>
+          <p>
+            If that email has an account with us, we've sent a link to choose a new password. It may
+            take a minute to arrive.
+          </p>
         ) : (
           <>
             <label className="field">

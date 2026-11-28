@@ -14,7 +14,7 @@ SMTP_PORT = 587
 SMTP_TIMEOUT_SECONDS = 10
 
 
-def _send_link(to: str, subject: str, intro: str, path: str, token: str, valid_for: str) -> None:
+def _send_link(to: str, subject: str, body: str) -> None:
     user = (os.getenv("SMTP_EMAIL_USER") or "").strip()
     sender = (os.getenv("NO_REPLY_EMAIL_ALIAS") or "").strip()
     base_url = (os.getenv("PRODUCT_PUBLIC_BASE_URL") or "").strip().rstrip("/")
@@ -27,10 +27,7 @@ def _send_link(to: str, subject: str, intro: str, path: str, token: str, valid_f
     message["Subject"] = subject
     message["From"] = sender
     message["To"] = to
-    message.set_content(
-        f"{intro}:\n\n{base_url}{path}?token={token}\n\nThe link is valid for {valid_for}.\n"
-        "If you did not ask for this, ignore this email.\n"
-    )
+    message.set_content(body.replace("{base_url}", base_url))
     try:
         with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=SMTP_TIMEOUT_SECONDS) as smtp:
             smtp.starttls()
@@ -41,22 +38,34 @@ def _send_link(to: str, subject: str, intro: str, path: str, token: str, valid_f
 
 
 def send_verification_email(product_name: str, to: str, token: str, valid_days: int) -> None:
+    days = "1 day" if valid_days == 1 else f"{valid_days} days"
     _send_link(
         to,
-        f"Verify your {product_name} email",
-        f"Confirm your email to finish creating your {product_name} account",
-        "/verify",
-        token,
-        f"{valid_days} days",
+        f"Confirm your {product_name} email",
+        (
+            f"Hi,\n\n"
+            f"Thanks for creating a {product_name} account. Please confirm your email so we can "
+            f"finish setting things up:\n\n"
+            f"{{base_url}}/verify?token={token}\n\n"
+            f"This link works for {days}. If you didn't create an account, you can ignore this "
+            f"message.\n\n"
+            f"— The {product_name} team\n"
+        ),
     )
 
 
 def send_password_reset_email(product_name: str, to: str, token: str, valid_minutes: int) -> None:
+    window = "1 minute" if valid_minutes == 1 else f"{valid_minutes} minutes"
     _send_link(
         to,
         f"Reset your {product_name} password",
-        f"Choose a new password for your {product_name} account",
-        "/reset",
-        token,
-        f"{valid_minutes} minutes",
+        (
+            f"Hi,\n\n"
+            f"We received a request to reset the password for your {product_name} account. "
+            f"You can choose a new one here:\n\n"
+            f"{{base_url}}/reset?token={token}\n\n"
+            f"This link works for {window}. If you didn't ask for a reset, you can ignore this "
+            f"email—your password will stay the same.\n\n"
+            f"— The {product_name} team\n"
+        ),
     )

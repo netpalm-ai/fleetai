@@ -1,6 +1,14 @@
 import { FormEvent, useRef, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
-import { acceptablePassword, isEmail, PASSWORD_REJECTED, TOO_MANY_ATTEMPTS, useSession } from "../session";
+import {
+  ACCOUNT_EXISTS,
+  acceptablePassword,
+  CHECK_SIGNUP_FIELDS,
+  isEmail,
+  PASSWORD_REJECTED,
+  TOO_MANY_ATTEMPTS,
+  useSession,
+} from "../session";
 
 function focusNamed(form: HTMLFormElement, name: string) {
   const field = form.elements.namedItem(name);
@@ -54,31 +62,31 @@ export function SignUpPage() {
     setConfirmError(null);
     setTosError(null);
     if (!firstName) {
-      setFirstError("Enter a first name.");
+      setFirstError("Please enter your first name.");
     }
     if (!lastName) {
-      setLastError("Enter a last name.");
+      setLastError("Please enter your last name.");
     }
     if (!handle) {
-      setUsernameError("Enter a username.");
+      setUsernameError("Please choose a username.");
     }
     if (!name) {
-      setEmailError("Enter an email.");
+      setEmailError("Please enter your email.");
     } else if (!isEmail(name)) {
-      setEmailError("Enter a valid email address.");
+      setEmailError("Please enter a valid email address.");
     }
     if (!password) {
-      setPasswordError("Enter and confirm a password.");
+      setPasswordError("Please enter and confirm a password.");
     } else if (!acceptablePassword(password)) {
       setPasswordError(PASSWORD_REJECTED);
     }
     if (!confirm) {
-      setConfirmError("Enter and confirm a password.");
+      setConfirmError("Please enter and confirm a password.");
     } else if (password && password !== confirm) {
-      setConfirmError("Passwords do not match.");
+      setConfirmError("Those passwords don't match.");
     }
     if (!accepted) {
-      setTosError("Accept the Terms of Service to create an account.");
+      setTosError("Please accept the Terms of Service to continue.");
     }
     const invalid =
       !firstName ||
@@ -118,7 +126,7 @@ export function SignUpPage() {
         setCreated(true);
         return;
       }
-      if (message === "That account already exists.") {
+      if (message === ACCOUNT_EXISTS) {
         setUsernameError(message);
         setEmailError(message);
         focusNamed(form, "username");
@@ -134,7 +142,7 @@ export function SignUpPage() {
         focusNamed(form, "password");
         return;
       }
-      if (message === "Check the name, email, password, and Terms of Service.") {
+      if (message === CHECK_SIGNUP_FIELDS) {
         setEmailError(message);
         focusNamed(form, "email");
         return;
@@ -151,8 +159,11 @@ export function SignUpPage() {
     return (
       <div className="auth">
         <div className="auth-card">
-          <h1>Verify your email</h1>
-          <p>Account created. Open the email we sent and follow the link to verify your email.</p>
+          <h1>Check your email</h1>
+          <p>
+            Your account is ready. Open the message we just sent and follow the link to verify your
+            email.
+          </p>
           <p className="auth-foot">
             Already verified? <Link to="/login">Sign in</Link>
           </p>

@@ -6,11 +6,21 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_EMAIL = 254;
 const MIN_PASSWORD = 10;
 const MAX_PASSWORD = 128;
-export const PASSWORD_REJECTED = "Choose a stronger password.";
-export const CODE_REQUIRED = "Enter the 6-digit code from your authenticator app, or a recovery code.";
-export const CODE_REJECTED = "That code was not accepted.";
-export const TOO_MANY_ATTEMPTS = "Too many attempts. Try again later.";
-export const VERIFY_EMAIL_FIRST = "Verify your email before signing in.";
+export const PASSWORD_REJECTED = "Please use at least 10 characters for your password.";
+export const CODE_REQUIRED = "Enter the 6-digit code from your authenticator app, or one of your recovery codes.";
+export const CODE_REJECTED = "That code didn't work. Check the app and try once more.";
+export const TOO_MANY_ATTEMPTS =
+  "We've paused this for a bit after too many tries. Please wait a few minutes, then try again.";
+export const VERIFY_EMAIL_FIRST =
+  "Please verify your email first—open the message we sent and use the link there.";
+export const WRONG_CREDENTIALS = "That email or password doesn't look right.";
+export const ENTER_CREDENTIALS = "Enter your email and password to continue.";
+export const SIGN_IN_FAILED = "We couldn't complete sign-in just now. Please try again in a moment.";
+export const ACCOUNT_EXISTS = "An account with that username or email already exists.";
+export const CHECK_SIGNUP_FIELDS =
+  "Double-check your name, email, password, and that you've accepted the Terms.";
+export const SIGN_UP_FAILED = "We couldn't create your account just now. Please try again in a moment.";
+
 const PING_MS = 5 * 60_000;
 const ACTIVITY_EVENTS = ["pointerdown", "pointermove", "keydown", "wheel", "touchstart"];
 
@@ -59,16 +69,16 @@ export function acceptablePassword(password: string): boolean {
 function errorMessage(err: unknown, fallback: string): string {
   if (err instanceof ApiError) {
     if (err.status === 409) {
-      return "That account already exists.";
+      return ACCOUNT_EXISTS;
     }
     if (err.status === 401) {
-      return "Wrong email or password.";
+      return WRONG_CREDENTIALS;
     }
     if (err.status === 429) {
       return TOO_MANY_ATTEMPTS;
     }
     if (err.status === 422) {
-      return "Check the name, email, password, and Terms of Service.";
+      return CHECK_SIGNUP_FIELDS;
     }
   }
   return fallback;
@@ -175,12 +185,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             return CODE_REJECTED;
           }
           if (err instanceof ApiError && err.status === 401) {
-            return "Wrong email or password.";
+            return WRONG_CREDENTIALS;
           }
           if (err instanceof ApiError && err.status === 422) {
-            return "Enter your email and password.";
+            return ENTER_CREDENTIALS;
           }
-          return "Could not sign in. Try again.";
+          return SIGN_IN_FAILED;
         }
       },
       async signUp(
@@ -196,22 +206,22 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         const handle = rawUsername.trim();
         const name = rawEmail.trim();
         if (!firstName || !lastName) {
-          return "Enter a first and last name.";
+          return "Please enter your first and last name.";
         }
         if (!handle) {
-          return "Enter a username.";
+          return "Please choose a username.";
         }
         if (!name || !password) {
-          return "Enter an email and password.";
+          return "Please enter an email and password.";
         }
         if (!isEmail(name)) {
-          return "Enter a valid email address.";
+          return "Please enter a valid email address.";
         }
         if (!acceptablePassword(password)) {
           return PASSWORD_REJECTED;
         }
         if (!tosAccepted) {
-          return "Accept the Terms of Service to create an account.";
+          return "Please accept the Terms of Service to continue.";
         }
         try {
           await request<AuthUser>("/auth/register", {
@@ -227,7 +237,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           });
           return null;
         } catch (err) {
-          return errorMessage(err, "Could not create the account. Try again.");
+          return errorMessage(err, SIGN_UP_FAILED);
         }
       },
       async signOut() {

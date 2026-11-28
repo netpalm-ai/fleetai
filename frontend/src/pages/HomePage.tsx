@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { BrandMark } from "../components/BrandMark";
-import { GithubMark } from "../components/GithubMark";
 
 const STEPS = [
   {
@@ -9,7 +8,7 @@ const STEPS = [
   },
   {
     title: "The fleet runs",
-    body: "Multiple agents take the work against the repositories you connect. They use your tools and the context you supplied.",
+    body: "Multiple agents take the work using the tools and context you supply.",
   },
   {
     title: "Review what resolved",
@@ -40,8 +39,8 @@ export function HomePage() {
             </p>
             <h1 id="home-headline">A fleet of agents that take the work and finish it.</h1>
             <p className="home-lede">
-              Give FleetAI the context. It runs multiple agents on that work—against the code you
-              connect—and brings the results back to Workspace.
+              Give FleetAI the context. It runs multiple agents on that work and brings the results
+              back to Workspace.
             </p>
             <div className="home-actions">
               <Link className="btn btn-primary" to="/signup">
@@ -60,7 +59,7 @@ export function HomePage() {
                 <span className="home-stage-label">Intake</span>
                 <span className="home-stage-item is-in">Auth form alignment</span>
                 <span className="home-stage-item is-in">Publish self-improve</span>
-                <span className="home-stage-item is-in">GitHub connect flow</span>
+                <span className="home-stage-item is-in">Session idle lock</span>
               </div>
               <div className="home-stage-col is-active">
                 <span className="home-stage-label">Fleet</span>
@@ -72,7 +71,7 @@ export function HomePage() {
                 <span className="home-stage-label">Resolved</span>
                 <span className="home-stage-item is-out">CSRF on mutating routes</span>
                 <span className="home-stage-item is-out">Workspace sidebar</span>
-                <span className="home-stage-item is-out">Session idle lock</span>
+                <span className="home-stage-item is-out">Centered sign-in</span>
               </div>
             </div>
           </div>
@@ -93,17 +92,6 @@ export function HomePage() {
               </li>
             ))}
           </ol>
-        </section>
-
-        <section className="home-connect" aria-labelledby="home-connect-title">
-          <h2 id="home-connect-title">Connects to the tools you already use</h2>
-          <div className="home-connect-row">
-            <GithubMark />
-            <div>
-              <strong>GitHub</strong>
-              <p>Repositories the agents work in. Connect them under Connectors after you sign in.</p>
-            </div>
-          </div>
         </section>
 
         <section className="home-close">

@@ -3,6 +3,7 @@ import { Link, Navigate } from "react-router-dom";
 import {
   CODE_REJECTED,
   CODE_REQUIRED,
+  ENTER_CREDENTIALS,
   isEmail,
   TOO_MANY_ATTEMPTS,
   useSession,
@@ -49,12 +50,12 @@ export function LoginPage() {
     setPasswordError(null);
     setCodeError(null);
     if (!email) {
-      setEmailError("Enter your email.");
+      setEmailError("Please enter your email.");
     } else if (!isEmail(email)) {
-      setEmailError("Enter a valid email address.");
+      setEmailError("Please enter a valid email address.");
     }
     if (!password) {
-      setPasswordError("Enter your password.");
+      setPasswordError("Please enter your password.");
     }
     if (needsCode && !code) {
       setCodeError(CODE_REQUIRED);
@@ -93,9 +94,9 @@ export function LoginPage() {
         focusNamed(form, "email");
         return;
       }
-      if (message === "Enter your email and password.") {
-        setEmailError("Enter your email.");
-        setPasswordError("Enter your password.");
+      if (message === ENTER_CREDENTIALS) {
+        setEmailError("Please enter your email.");
+        setPasswordError("Please enter your password.");
         focusNamed(form, "email");
         return;
       }

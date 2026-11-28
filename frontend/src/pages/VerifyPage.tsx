@@ -26,10 +26,10 @@ export function VerifyPage() {
       <div className="auth-card">
         <h1>Verify email</h1>
         {status === "wait" ? <p className="muted">Confirming your email…</p> : null}
-        {status === "ok" ? <p>Email verified. You can sign in.</p> : null}
+        {status === "ok" ? <p>You're verified. You can sign in now.</p> : null}
         {status === "bad" ? (
           <p className="form-error" role="alert">
-            This verification link is invalid or expired.
+            This verification link isn't valid anymore. It may have already been used or expired.
           </p>
         ) : null}
         <p className="auth-foot">

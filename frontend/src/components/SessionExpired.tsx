@@ -53,8 +53,11 @@ export function SessionExpired({ onSignIn }: { onSignIn: () => void }) {
         aria-modal="true"
         aria-labelledby="session-expired-title"
       >
-        <h1 id="session-expired-title">Session expired</h1>
-        <p className="muted">You were signed out after a period of inactivity. Sign in again to continue.</p>
+        <h1 id="session-expired-title">You've been signed out</h1>
+        <p className="muted">
+          Your session ended after a while without activity. Sign in again to pick up where you left
+          off.
+        </p>
         <button type="button" className="btn btn-primary btn-block" onClick={onSignIn}>
           Sign in
         </button>

@@ -27,19 +27,23 @@ class VerificationEmailTests(unittest.TestCase):
         message = smtp.send_message.call_args.args[0]
         self.assertEqual(message["To"], "ada@example.com")
         self.assertEqual(message["From"], "no-reply@example.com")
-        self.assertEqual(message["Subject"], "Verify your FleetAI email")
+        self.assertEqual(message["Subject"], "Confirm your FleetAI email")
         text = message.get_content()
         self.assertIn("https://fleet.example.com/verify?token=tok123", text)
-        self.assertIn("valid for 7 days", text)
-        self.assertIn("If you did not ask for this, ignore this email.", text)
+        self.assertIn("works for 7 days", text)
+        self.assertIn("If you didn't create an account, you can ignore this message.", text)
+        self.assertIn("— The FleetAI team", text)
 
     def test_password_reset_email_links_to_the_reset_page(self) -> None:
         with patch.dict("os.environ", SETTINGS), patch("emails.smtplib.SMTP") as smtp_class:
             emails.send_password_reset_email("Other Product", "ada@example.com", "tok456", 60)
         message = smtp_class.return_value.__enter__.return_value.send_message.call_args.args[0]
         self.assertEqual(message["Subject"], "Reset your Other Product password")
-        self.assertIn("https://fleet.example.com/reset?token=tok456", message.get_content())
-        self.assertIn("valid for 60 minutes", message.get_content())
+        text = message.get_content()
+        self.assertIn("https://fleet.example.com/reset?token=tok456", text)
+        self.assertIn("works for 60 minutes", text)
+        self.assertIn("your password will stay the same", text)
+        self.assertIn("— The Other Product team", text)
 
     def test_sends_nothing_when_settings_are_missing(self) -> None:
         for missing in ("SMTP_EMAIL_USER", "NO_REPLY_EMAIL_ALIAS", "PRODUCT_PUBLIC_BASE_URL"):
