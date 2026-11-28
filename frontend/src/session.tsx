@@ -6,20 +6,18 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_EMAIL = 254;
 const MIN_PASSWORD = 10;
 const MAX_PASSWORD = 128;
-export const PASSWORD_REJECTED = "Please use at least 10 characters for your password.";
-export const CODE_REQUIRED = "Enter the 6-digit code from your authenticator app, or one of your recovery codes.";
-export const CODE_REJECTED = "That code didn't work. Check the app and try once more.";
-export const TOO_MANY_ATTEMPTS =
-  "We've paused this for a bit after too many tries. Please wait a few minutes, then try again.";
-export const VERIFY_EMAIL_FIRST =
-  "Please verify your email first—open the message we sent and use the link there.";
-export const WRONG_CREDENTIALS = "That email or password doesn't look right.";
-export const ENTER_CREDENTIALS = "Enter your email and password to continue.";
-export const SIGN_IN_FAILED = "We couldn't complete sign-in just now. Please try again in a moment.";
-export const ACCOUNT_EXISTS = "An account with that username or email already exists.";
-export const CHECK_SIGNUP_FIELDS =
-  "Double-check your name, email, password, and that you've accepted the Terms.";
-export const SIGN_UP_FAILED = "We couldn't create your account just now. Please try again in a moment.";
+export const PASSWORD_REJECTED = "Password must be at least 10 characters.";
+export const CODE_REQUIRED = "Enter the code from your authenticator app.";
+export const CODE_REJECTED = "Incorrect authentication code.";
+export const TOO_MANY_ATTEMPTS = "Too many attempts. Please try again later.";
+export const VERIFY_EMAIL_FIRST = "Please verify your email before signing in.";
+export const WRONG_CREDENTIALS = "Incorrect email or password.";
+export const ENTER_CREDENTIALS = "Enter your email and password.";
+export const SIGN_IN_FAILED = "Something went wrong. Please try again.";
+export const ACCOUNT_EXISTS = "An account with this email or username already exists.";
+export const CHECK_SIGNUP_FIELDS = "Check your details and try again.";
+export const SIGN_UP_FAILED = "Something went wrong. Please try again.";
+
 
 const PING_MS = 5 * 60_000;
 const ACTIVITY_EVENTS = ["pointerdown", "pointermove", "keydown", "wheel", "touchstart"];
@@ -206,22 +204,22 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         const handle = rawUsername.trim();
         const name = rawEmail.trim();
         if (!firstName || !lastName) {
-          return "Please enter your first and last name.";
+          return "Enter your first and last name.";
         }
         if (!handle) {
-          return "Please choose a username.";
+          return "Enter a username.";
         }
         if (!name || !password) {
-          return "Please enter an email and password.";
+          return "Enter an email and password.";
         }
         if (!isEmail(name)) {
-          return "Please enter a valid email address.";
+          return "Enter a valid email address.";
         }
         if (!acceptablePassword(password)) {
           return PASSWORD_REJECTED;
         }
         if (!tosAccepted) {
-          return "Please accept the Terms of Service to continue.";
+          return "Accept the Terms of Service to continue.";
         }
         try {
           await request<AuthUser>("/auth/register", {

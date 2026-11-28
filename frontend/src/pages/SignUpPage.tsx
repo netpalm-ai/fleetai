@@ -62,31 +62,31 @@ export function SignUpPage() {
     setConfirmError(null);
     setTosError(null);
     if (!firstName) {
-      setFirstError("Please enter your first name.");
+      setFirstError("Enter your first name.");
     }
     if (!lastName) {
-      setLastError("Please enter your last name.");
+      setLastError("Enter your last name.");
     }
     if (!handle) {
-      setUsernameError("Please choose a username.");
+      setUsernameError("Enter a username.");
     }
     if (!name) {
-      setEmailError("Please enter your email.");
+      setEmailError("Enter your email.");
     } else if (!isEmail(name)) {
-      setEmailError("Please enter a valid email address.");
+      setEmailError("Enter a valid email address.");
     }
     if (!password) {
-      setPasswordError("Please enter and confirm a password.");
+      setPasswordError("Enter a password.");
     } else if (!acceptablePassword(password)) {
       setPasswordError(PASSWORD_REJECTED);
     }
     if (!confirm) {
-      setConfirmError("Please enter and confirm a password.");
+      setConfirmError("Confirm your password.");
     } else if (password && password !== confirm) {
-      setConfirmError("Those passwords don't match.");
+      setConfirmError("Passwords do not match.");
     }
     if (!accepted) {
-      setTosError("Please accept the Terms of Service to continue.");
+      setTosError("Accept the Terms of Service to continue.");
     }
     const invalid =
       !firstName ||
@@ -160,10 +160,7 @@ export function SignUpPage() {
       <div className="auth">
         <div className="auth-card">
           <h1>Check your email</h1>
-          <p>
-            Your account is ready. Open the message we just sent and follow the link to verify your
-            email.
-          </p>
+          <p>We sent a verification link to your email. Open it to finish creating your account.</p>
           <p className="auth-foot">
             Already verified? <Link to="/login">Sign in</Link>
           </p>

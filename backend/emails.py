@@ -41,15 +41,13 @@ def send_verification_email(product_name: str, to: str, token: str, valid_days: 
     days = "1 day" if valid_days == 1 else f"{valid_days} days"
     _send_link(
         to,
-        f"Confirm your {product_name} email",
+        f"Verify your email for {product_name}",
         (
-            f"Hi,\n\n"
-            f"Thanks for creating a {product_name} account. Please confirm your email so we can "
-            f"finish setting things up:\n\n"
+            f"Verify your email for {product_name}\n\n"
+            f"Please confirm your email address by clicking the link below:\n\n"
             f"{{base_url}}/verify?token={token}\n\n"
-            f"This link works for {days}. If you didn't create an account, you can ignore this "
-            f"message.\n\n"
-            f"— The {product_name} team\n"
+            f"This link expires in {days}.\n\n"
+            f"If you did not create an account, you can safely ignore this email.\n"
         ),
     )
 
@@ -60,12 +58,10 @@ def send_password_reset_email(product_name: str, to: str, token: str, valid_minu
         to,
         f"Reset your {product_name} password",
         (
-            f"Hi,\n\n"
-            f"We received a request to reset the password for your {product_name} account. "
-            f"You can choose a new one here:\n\n"
+            f"Reset your {product_name} password\n\n"
+            f"We received a request to reset your password. Click the link below to choose a new one:\n\n"
             f"{{base_url}}/reset?token={token}\n\n"
-            f"This link works for {window}. If you didn't ask for a reset, you can ignore this "
-            f"email—your password will stay the same.\n\n"
-            f"— The {product_name} team\n"
+            f"This link expires in {window}.\n\n"
+            f"If you did not request a password reset, you can safely ignore this email.\n"
         ),
     )

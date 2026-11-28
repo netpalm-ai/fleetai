@@ -10,7 +10,7 @@ export function ResetPasswordPage() {
   const [passwordError, setPasswordError] = useState<string | null>(null);
   const [confirmError, setConfirmError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(
-    token ? null : "This reset link isn't valid. Request a new one from the sign-in page.",
+    token ? null : "This password reset link is invalid or has expired.",
   );
   const [pending, setPending] = useState(false);
   const lock = useRef(false);
@@ -27,10 +27,10 @@ export function ResetPasswordPage() {
     setConfirmError(null);
     setError(null);
     if (!password) {
-      setPasswordError("Please enter and confirm a password.");
+      setPasswordError("Enter a password.");
     }
     if (!confirm) {
-      setConfirmError("Please enter and confirm a password.");
+      setConfirmError("Confirm your password.");
     }
     if (!password || !confirm) {
       const target = !password ? passwordField : confirmField;
@@ -40,7 +40,7 @@ export function ResetPasswordPage() {
       return;
     }
     if (password !== confirm) {
-      setConfirmError("Those passwords don't match.");
+      setConfirmError("Passwords do not match.");
       if (confirmField instanceof HTMLElement) {
         confirmField.focus();
       }
@@ -71,9 +71,9 @@ export function ResetPasswordPage() {
           passwordField.focus();
         }
       } else if (err instanceof ApiError && err.status === 400) {
-        setError("This reset link isn't valid anymore. Request a new one from the sign-in page.");
+        setError("This password reset link is invalid or has expired.");
       } else {
-        setError("We couldn't update your password just now. Please try again in a moment.");
+        setError("Something went wrong. Please try again.");
       }
     } finally {
       lock.current = false;
@@ -85,7 +85,7 @@ export function ResetPasswordPage() {
     <div className="auth">
       <form className="auth-card" onSubmit={(event) => void onSubmit(event)} noValidate>
         <h1>Choose a new password</h1>
-        {done ? <p>Your password is updated. You can sign in with it now.</p> : null}
+        {done ? <p>Your password has been updated. You can sign in.</p> : null}
         {token && !done ? (
           <>
             <label className="field">
