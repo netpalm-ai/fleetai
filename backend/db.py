@@ -290,54 +290,5 @@ _JARVIS_TICKETS = (
     ),
 )
 
-_FLEET_TICKETS = (
-    (
-        "T1",
-        "The form takes the page",
-        "high",
-        "The intake form is the larger column, and Resolve sits below it. After tickets exist, the form stays full size.",
-        "Once tickets exist, the board is the main surface. Intake can be opened without occupying the screen. Resolve stays visible.",
-    ),
-    (
-        "T2",
-        "The fields do not say what they are",
-        "high",
-        "Email is a notes box. Required and optional are only inside placeholders, and all three fields look the same.",
-        "Each field is named for what the user pastes. Required and optional stay visible outside the placeholder.",
-    ),
-    (
-        "T3",
-        "The PDF control is a pill doing three jobs",
-        "medium",
-        "Upload or Drop PDF is the mode switch, the file button, and the drop target. The file input is off the keyboard.",
-        "Paste and PDF are separate choices. The drop area is visible before a file is chosen. A keyboard user can open the picker.",
-    ),
-    (
-        "T4",
-        "A ticket row hides the ticket",
-        "high",
-        "The row shows an id, a title, a status word, and two lines of context. Severity, expected behaviour, and services are not shown.",
-        "The title is the primary text. Severity, expected behaviour, and services are visible on the row.",
-    ),
-    (
-        "T5",
-        "Status is one amber word",
-        "medium",
-        "Open, Queued, Solving, and Verifying share one accent color. Hover lifts every row, including the one being worked.",
-        "Each status is distinguishable without reading the word alone. Hover does not fight the active row.",
-    ),
-    (
-        "T6",
-        "Row actions and the report look unfinished",
-        "medium",
-        "Show report is a bare button. The report opens inside the card and pushes the list down.",
-        "Both actions use the existing button styles. The report opens in a panel that does not shove the list.",
-    ),
-    (
-        "T7",
-        "Failure looks like the brand, and the run disappears",
-        "high",
-        "Errors use the same amber as status text, and several are still raw strings. Leave the page and the run is gone.",
-        "A failure is a sentence in an error color. Coming back to the page still shows the run.",
-    ),
-)
+# Pre-Workspace UI critique tickets were retired; FleetAI starts with an empty board.
+_FLEET_TICKETS: tuple[tuple[str, str, str, str, str], ...] = ()

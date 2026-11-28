@@ -584,9 +584,8 @@ class TicketStorageTests(unittest.TestCase):
         self.assertEqual(jarvis.status_code, 200, jarvis.text)
         self.assertEqual(fleet.status_code, 200, fleet.text)
         self.assertEqual([row["id"] for row in jarvis.json()], ["J1", "J2", "J3", "J4"])
-        self.assertEqual([row["id"] for row in fleet.json()], ["T1", "T2", "T3", "T4", "T5", "T6", "T7"])
+        self.assertEqual(fleet.json(), [])
         self.assertEqual(jarvis.json()[0]["title"], "Annotated text missing while live text is present")
-        self.assertEqual(fleet.json()[0]["title"], "The form takes the page")
 
     def test_a_ticket_cannot_use_another_users_project(self) -> None:
         other = register_verify_login(
